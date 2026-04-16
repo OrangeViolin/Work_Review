@@ -7,14 +7,59 @@
   font-size: 15px;
   line-height: 1.6;
   font-weight: 400;
-  --editorial-shell-bg: linear-gradient(180deg, #f4f7ff 0%, #eef2ff 28%, #f8fafc 100%);
-  --editorial-surface-featured:
-    radial-gradient(circle at top left, rgba(255, 255, 255, 0.98), rgba(244, 247, 255, 0.94) 52%, rgba(248, 250, 252, 0.92) 100%);
-  --editorial-surface-subtle:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(248, 250, 252, 0.9));
 
-  color: #213547;
-  background-color: #f8fafc;
+  /* === Paper Journal Theme Tokens (default: Golden Warm) === */
+  --t-primary: #E8B84B;
+  --t-secondary: #F4DFA0;
+  --t-neutral: #9F8F82;
+  --t-accent: #8A7A68;
+  --t-accent-dark: #6A5A48;
+  --t-bg: #FBF7E9;
+  --t-card: #FEFCF6;
+  --t-sidebar: #FAF6EE;
+  --t-text: #4A3A28;
+  --t-text-light: #8A7A68;
+  --t-text-on-accent: #FAF6EE;
+  --t-border: #9F8F82;
+  --t-border-light: #C8B8A0;
+
+  /* Decoration tokens — tape / clip / star */
+  --d-tape-primary: #FCE888;
+  --d-tape-secondary: #F8E068;
+  --d-tape-accent: #F1CC74;
+  --d-tape-light: #FFF4C0;
+  --d-tape-cream: #F4E4B2;
+  --d-tape-text: #7A6020;
+  --d-tape-text-dark: #7A5C10;
+  --d-tape-brown: #C8B090;
+  --d-tape-brown-dark: #B09878;
+  --d-tape-white-bg: #FEF8E0;
+  --d-tape-dot-bg: #FAF4E4;
+  --d-star-gold-1: #F1CC74;
+  --d-star-gold-2: #E0B858;
+  --d-star-yellow-1: #FFCC00;
+  --d-star-yellow-2: #F0B800;
+  --d-star-brown-1: #8A7A68;
+  --d-star-brown-2: #6A5A48;
+  --d-clip-gold-1: #FFEEB2;
+  --d-clip-gold-2: #F7DA8C;
+  --d-paperclip: #FFEA9E;
+  --d-wavy: #6A5A48;
+
+  /* Hard shadow (stamp-book feel) */
+  --paper-shadow: 3px 3px 0 rgba(140, 120, 90, 0.12);
+  --paper-shadow-hover: 4px 4px 0 rgba(140, 120, 90, 0.18), 0 4px 12px rgba(100, 80, 50, 0.08);
+  --paper-shadow-sm: 2px 2px 0 rgba(140, 120, 90, 0.1);
+
+  /* Remap editorial variables onto paper tokens */
+  --editorial-shell-bg: linear-gradient(180deg, #FBF7E9 0%, #F8F2DF 40%, #FAF6EE 100%);
+  --editorial-surface-featured:
+    radial-gradient(circle at top left, rgba(254, 252, 246, 0.98), rgba(250, 242, 219, 0.94) 52%, rgba(245, 236, 205, 0.92) 100%);
+  --editorial-surface-subtle:
+    linear-gradient(180deg, rgba(254, 252, 246, 0.94), rgba(250, 244, 228, 0.9));
+
+  color: var(--t-text);
+  background-color: var(--t-bg);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -23,15 +68,33 @@
   -webkit-text-size-adjust: 100%;
 }
 
-/* 暗色主题 */
+/* 暗色主题：暖棕夜灯（night lamp），不走冷蓝 */
 .dark {
-  color: #e2e8f0;
-  background-color: #0f172a;
-  --editorial-shell-bg: linear-gradient(180deg, #020617 0%, #08101f 22%, #0f172a 56%, #020617 100%);
+  --t-primary: #D4A43A;
+  --t-secondary: #8B7135;
+  --t-neutral: #6A5A48;
+  --t-accent: #C8A868;
+  --t-accent-dark: #8A7548;
+  --t-bg: #1E1812;
+  --t-card: #2A2218;
+  --t-sidebar: #241D14;
+  --t-text: #EFE4CE;
+  --t-text-light: #B8A888;
+  --t-text-on-accent: #1E1812;
+  --t-border: #5A4A38;
+  --t-border-light: #3E3224;
+
+  --paper-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+  --paper-shadow-hover: 4px 4px 0 rgba(0, 0, 0, 0.45), 0 4px 12px rgba(0, 0, 0, 0.25);
+  --paper-shadow-sm: 2px 2px 0 rgba(0, 0, 0, 0.3);
+
+  color: var(--t-text);
+  background-color: var(--t-bg);
+  --editorial-shell-bg: linear-gradient(180deg, #1E1812 0%, #241D14 30%, #2A2218 100%);
   --editorial-surface-featured:
-    radial-gradient(circle at top left, rgba(99, 102, 241, 0.18), rgba(30, 41, 59, 0.94) 52%, rgba(15, 23, 42, 0.98) 100%);
+    radial-gradient(circle at top left, rgba(212, 164, 58, 0.15), rgba(42, 34, 24, 0.96) 52%, rgba(30, 24, 18, 0.98) 100%);
   --editorial-surface-subtle:
-    linear-gradient(180deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.82));
+    linear-gradient(180deg, rgba(42, 34, 24, 0.88), rgba(30, 24, 18, 0.82));
 }
 
 /* 滚动条样式 */
@@ -45,20 +108,20 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--t-border-light);
   border-radius: 4px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #475569;
+  background: var(--t-border);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: var(--t-accent);
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #64748b;
+  background: var(--t-accent);
 }
 
 /* 动画 */
@@ -76,26 +139,30 @@
   animation: fadeIn 0.3s ease-out;
 }
 
-/* 卡片样式 */
+/* 卡片样式（手帐硬投影） */
 .card {
-  @apply bg-white dark:bg-slate-800 rounded-xl border border-slate-200/80 dark:border-slate-700/80;
-  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05), 0 1px 2px -1px rgb(0 0 0 / 0.05);
+  @apply rounded-xl;
+  background: var(--t-card);
+  border: 1.5px solid var(--t-border-light);
+  box-shadow: var(--paper-shadow);
 }
 
 .dark .card {
-  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+  border-color: var(--t-border);
+  box-shadow: var(--paper-shadow);
 }
 
 .card-hover {
-  @apply hover:border-slate-300 dark:hover:border-slate-600 transition-all duration-200;
+  @apply transition-all duration-200;
 }
 
 .card-hover:hover {
-  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.08);
+  border-color: var(--t-accent);
+  box-shadow: var(--paper-shadow-hover);
 }
 
 .dark .card-hover:hover {
-  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  box-shadow: var(--paper-shadow-hover);
 }
 
 /* 按钮样式 */
@@ -154,11 +221,11 @@
   min-height: 0;
   padding: 0.2rem;
   border-radius: 2.1rem;
-  background: rgba(255, 255, 255, 0.34);
-  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: rgba(254, 252, 246, 0.7);
+  border: 1.5px solid var(--t-border-light);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    0 10px 24px rgba(15, 23, 42, 0.04);
+    inset 0 1px 0 rgba(255, 248, 230, 0.9),
+    var(--paper-shadow);
 }
 
 .app-shell-sidebar {
@@ -184,11 +251,11 @@
 
 .app-shell-windowbar {
   cursor: default;
-  background: linear-gradient(180deg, #f4f7ff 0%, #eef2ff 100%);
+  background: linear-gradient(180deg, #FAF6EE 0%, #F4E9C8 100%);
 }
 
 .dark .app-shell-windowbar {
-  background: linear-gradient(180deg, #020617 0%, #08101f 100%);
+  background: linear-gradient(180deg, #1E1812 0%, #241D14 100%);
 }
 
 .app-shell-window-controls {
@@ -245,11 +312,11 @@
 
 .dark .app-shell-sidebar-frame,
 .dark .app-shell-main-frame {
-  background: rgba(15, 23, 42, 0.32);
-  border-color: rgba(71, 85, 105, 0.28);
+  background: rgba(42, 34, 24, 0.7);
+  border-color: var(--t-border);
   box-shadow:
-    inset 0 1px 0 rgba(148, 163, 184, 0.06),
-    0 12px 28px rgba(2, 6, 23, 0.16);
+    inset 0 1px 0 rgba(212, 164, 58, 0.1),
+    var(--paper-shadow);
 }
 
 .dark .app-shell-sidebar {
@@ -2184,3 +2251,262 @@
     text-align: left;
   }
 }
+
+/* ============================================================
+   Paper Journal — Decoration Layer
+   (tape / paperclip / star / multi-theme)
+   ported from pls_collect_my_task
+   ============================================================ */
+
+/* Base tape with torn edge */
+.tape {
+  position: relative;
+  display: inline-block;
+  height: 26px;
+  padding: 0 14px;
+  line-height: 26px;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.9;
+  color: var(--d-tape-text-dark);
+  transform: rotate(-2deg);
+  clip-path: polygon(
+    1% 0%, 4% 3%, 8% 0%, 12% 2%, 16% 0%, 20% 3%, 24% 0%, 28% 2%, 32% 0%, 36% 3%, 40% 0%, 44% 2%, 48% 0%, 52% 3%, 56% 0%, 60% 2%, 64% 0%, 68% 3%, 72% 0%, 76% 2%, 80% 0%, 84% 3%, 88% 0%, 92% 2%, 96% 0%, 100% 2%,
+    100% 98%, 96% 100%, 92% 97%, 88% 100%, 84% 97%, 80% 100%, 76% 97%, 72% 100%, 68% 97%, 64% 100%, 60% 97%, 56% 100%, 52% 97%, 48% 100%, 44% 97%, 40% 100%, 36% 97%, 32% 100%, 28% 97%, 24% 100%, 20% 97%, 16% 100%, 12% 97%, 8% 100%, 4% 97%, 0% 100%
+  );
+}
+.tape::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.22) 32%, transparent 35%),
+    linear-gradient(95deg, transparent 60%, rgba(255, 255, 255, 0.1) 62%, transparent 65%);
+  pointer-events: none;
+}
+
+/* Straight tape (no rotate) variant */
+.tape-flat { transform: none; }
+
+/* Pattern tapes */
+.tape-plaid-gold {
+  background:
+    linear-gradient(0deg, rgba(200, 160, 60, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200, 160, 60, 0.2) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(200, 160, 60, 0.1) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(200, 160, 60, 0.1) 2px, transparent 2px),
+    linear-gradient(135deg, var(--d-tape-cream), var(--d-tape-accent), var(--d-tape-cream));
+  background-size: 6px 6px, 6px 6px, 16px 16px, 16px 16px, 100% 100%;
+  color: var(--d-tape-text);
+}
+.tape-dot-gold {
+  background:
+    radial-gradient(circle 2.5px, rgba(200, 160, 60, 0.3) 70%, transparent 71%),
+    linear-gradient(135deg, #F5E6B8, var(--d-tape-accent), #F5E6B8);
+  background-size: 8px 8px, 100% 100%;
+  color: var(--d-tape-text);
+}
+.tape-stripe-gold {
+  background:
+    repeating-linear-gradient(45deg, rgba(200, 160, 60, 0.15) 0, rgba(200, 160, 60, 0.15) 2px, transparent 2px, transparent 6px),
+    linear-gradient(135deg, var(--d-tape-cream), #E8C868, var(--d-tape-cream));
+  color: var(--d-tape-text);
+}
+.tape-solid-gold {
+  background: linear-gradient(135deg, var(--d-tape-primary), var(--d-tape-secondary));
+  color: var(--d-tape-text-dark);
+}
+.tape-solid-brown {
+  background: linear-gradient(135deg, var(--d-tape-brown), var(--d-tape-brown-dark));
+  color: #FFF;
+}
+.tape-pale {
+  background: linear-gradient(135deg, var(--d-tape-light), #F8E890, var(--d-tape-light));
+  color: #8A7030;
+}
+
+/* Star markers */
+.star {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+.star::before {
+  content: '';
+  display: block;
+  clip-path: polygon(50% 0%, 63% 30%, 98% 35%, 72% 58%, 80% 92%, 50% 72%, 20% 92%, 28% 58%, 2% 35%, 37% 30%);
+}
+.star-sm::before { width: 18px; height: 18px; }
+.star-md::before { width: 26px; height: 26px; }
+.star-lg::before { width: 34px; height: 34px; }
+.star-gold::before { background: linear-gradient(135deg, var(--d-star-gold-1), var(--d-star-gold-2)); }
+.star-yellow::before { background: linear-gradient(135deg, var(--d-star-yellow-1), var(--d-star-yellow-2)); }
+.star-brown::before { background: linear-gradient(135deg, var(--d-star-brown-1), var(--d-star-brown-2)); }
+
+/* Paperclip (round wire) */
+.paperclip {
+  position: absolute;
+  z-index: 6;
+  width: 18px;
+  height: 48px;
+  pointer-events: none;
+  filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.07));
+}
+.paperclip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 1px;
+  width: 16px;
+  height: 44px;
+  border: 2px solid var(--d-paperclip);
+  border-radius: 8px;
+  background: transparent;
+}
+.paperclip::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 5px;
+  width: 8px;
+  height: 32px;
+  border: 2px solid var(--d-paperclip);
+  border-top: none;
+  border-radius: 4px;
+  background: transparent;
+}
+
+/* Wavy underline (hand-drawn accent) */
+.wavy-underline {
+  background-image:
+    linear-gradient(90deg, var(--d-wavy) 33%, transparent 33%),
+    linear-gradient(90deg, transparent 50%, var(--d-wavy) 50%);
+  background-size: 6px 2px, 6px 2px;
+  background-position: 0 100%, 0 calc(100% - 2px);
+  background-repeat: repeat-x;
+  padding-bottom: 4px;
+}
+
+/* Kraft paper note (flat warm card, replaces .page-card if you want a note feel) */
+.paper-note {
+  position: relative;
+  background: var(--t-card);
+  border: 1.5px solid var(--t-border-light);
+  border-radius: 8px;
+  padding: 18px 20px;
+  box-shadow: var(--paper-shadow);
+  color: var(--t-text);
+}
+.paper-note.paper-note-hover:hover {
+  box-shadow: var(--paper-shadow-hover);
+  border-color: var(--t-accent);
+}
+
+/* ============================================================
+   Theme: Pink — Dusty Rose
+   ============================================================ */
+[data-theme="pink"] {
+  --t-primary: #FF9BB5;
+  --t-secondary: #FFD0DC;
+  --t-neutral: #E88CA0;
+  --t-accent: #FF80A0;
+  --t-accent-dark: #D85A78;
+  --t-bg: #FFF5F8;
+  --t-card: #FFFFFF;
+  --t-sidebar: #FFF0F4;
+  --t-text: #6B1A35;
+  --t-text-light: #C04870;
+  --t-text-on-accent: #FFF5F8;
+  --t-border: #FFB0C8;
+  --t-border-light: #FFD0DC;
+  --d-tape-primary: #FFB8CC;
+  --d-tape-secondary: #FFA8BE;
+  --d-tape-accent: #FFBCD0;
+  --d-tape-light: #FFE0E8;
+  --d-tape-cream: #FFD5E0;
+  --d-tape-text: #A02050;
+  --d-tape-text-dark: #8B1840;
+  --d-tape-brown: #E8789A;
+  --d-tape-brown-dark: #D06888;
+  --d-paperclip: #FFBAD2;
+  --d-wavy: #D05578;
+  --paper-shadow: 3px 3px 0 rgba(200, 80, 120, 0.12);
+  --paper-shadow-hover: 4px 4px 0 rgba(200, 80, 120, 0.18), 0 4px 12px rgba(180, 60, 100, 0.08);
+  --editorial-shell-bg: linear-gradient(180deg, #FFF5F8 0%, #FFE8EE 40%, #FFF0F4 100%);
+  --editorial-surface-featured:
+    radial-gradient(circle at top left, #FFFFFF, #FFE8EE 52%, #FFD8E2 100%);
+  --editorial-surface-subtle: linear-gradient(180deg, #FFFFFF, #FFF0F4);
+}
+
+/* ============================================================
+   Theme: Mint — Matcha Journal
+   ============================================================ */
+[data-theme="mint"] {
+  --t-primary: #7FC4A6;
+  --t-secondary: #C8E6D4;
+  --t-neutral: #8CAB9A;
+  --t-accent: #5CA588;
+  --t-accent-dark: #3E7E65;
+  --t-bg: #F0F6EE;
+  --t-card: #FAFDF8;
+  --t-sidebar: #ECF4E8;
+  --t-text: #243F30;
+  --t-text-light: #5C7866;
+  --t-text-on-accent: #FAFDF8;
+  --t-border: #8CAB9A;
+  --t-border-light: #C0D4C4;
+  --d-tape-primary: #B8DCC0;
+  --d-tape-secondary: #A0CCAC;
+  --d-tape-accent: #C8E0C8;
+  --d-tape-light: #DCEEDC;
+  --d-tape-cream: #D0E4D4;
+  --d-tape-text: #2F5A3D;
+  --d-tape-text-dark: #1E4028;
+  --d-tape-brown: #A8C4A8;
+  --d-tape-brown-dark: #90B098;
+  --d-paperclip: #B0D4B8;
+  --d-wavy: #3E7E65;
+  --paper-shadow: 3px 3px 0 rgba(80, 130, 100, 0.12);
+  --paper-shadow-hover: 4px 4px 0 rgba(80, 130, 100, 0.18), 0 4px 12px rgba(60, 100, 80, 0.08);
+  --editorial-shell-bg: linear-gradient(180deg, #F0F6EE 0%, #E6F0E4 40%, #ECF4E8 100%);
+  --editorial-surface-featured:
+    radial-gradient(circle at top left, #FAFDF8, #E6F0E4 52%, #D8E8D6 100%);
+  --editorial-surface-subtle: linear-gradient(180deg, #FAFDF8, #ECF4E8);
+}
+
+/* ============================================================
+   Theme: Mocha — Latte & Kraft
+   ============================================================ */
+[data-theme="mocha"] {
+  --t-primary: #B88860;
+  --t-secondary: #DCC0A0;
+  --t-neutral: #A0846A;
+  --t-accent: #8B6548;
+  --t-accent-dark: #5C4028;
+  --t-bg: #F6EFE4;
+  --t-card: #FBF5EA;
+  --t-sidebar: #F0E6D4;
+  --t-text: #3A2818;
+  --t-text-light: #7A5C48;
+  --t-text-on-accent: #FBF5EA;
+  --t-border: #A0846A;
+  --t-border-light: #D0B898;
+  --d-tape-primary: #E0C0A0;
+  --d-tape-secondary: #D0A880;
+  --d-tape-accent: #DCC0A0;
+  --d-tape-light: #F0DFC8;
+  --d-tape-cream: #E8D4B8;
+  --d-tape-text: #5A3A20;
+  --d-tape-text-dark: #3A2510;
+  --d-tape-brown: #B89878;
+  --d-tape-brown-dark: #98785A;
+  --d-paperclip: #D8B890;
+  --d-wavy: #5C4028;
+  --paper-shadow: 3px 3px 0 rgba(90, 60, 35, 0.14);
+  --paper-shadow-hover: 4px 4px 0 rgba(90, 60, 35, 0.2), 0 4px 12px rgba(80, 50, 30, 0.08);
+  --editorial-shell-bg: linear-gradient(180deg, #F6EFE4 0%, #EFE4D0 40%, #F0E6D4 100%);
+  --editorial-surface-featured:
+    radial-gradient(circle at top left, #FBF5EA, #EFE4D0 52%, #E4D4B8 100%);
+  --editorial-surface-subtle: linear-gradient(180deg, #FBF5EA, #F0E6D4);
+}
+
