@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Work_Review · Paper Journal Theme 预览</title>
+<link rel="stylesheet" href="./src/app.css">
+<style>
+  /* Preview-only layout (不会进主项目) */
+  body { margin: 0; padding: 28px; font-family: "SF Pro Display","PingFang SC",sans-serif; }
+  .preview-grid { display: grid; grid-template-columns: 260px 1fr; gap: 24px; max-width: 1200px; margin: 0 auto; }
+  .preview-sidebar { padding: 16px; border-radius: 20px; background: var(--t-sidebar); border: 1.5px solid var(--t-border-light); box-shadow: var(--paper-shadow); }
+  .preview-main { display: grid; gap: 20px; }
+  .preview-section h3 { margin: 0 0 12px; color: var(--t-accent-dark); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .swatch-row { display: flex; gap: 10px; margin-bottom: 12px; }
+  .swatch { width: 56px; height: 56px; border-radius: 12px; border: 1.5px solid var(--t-border-light); box-shadow: var(--paper-shadow-sm); }
+  .card-row { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+  .demo-card { padding: 18px; background: var(--t-card); border: 1.5px solid var(--t-border-light); border-radius: 12px; box-shadow: var(--paper-shadow); position: relative; }
+  .demo-card h4 { margin: 0 0 8px; color: var(--t-text); }
+  .demo-card p { margin: 0; color: var(--t-text-light); font-size: 13px; line-height: 1.6; }
+  .theme-picker { display: flex; gap: 10px; justify-content: center; margin-bottom: 24px; }
+  .theme-btn { padding: 8px 18px; border: 1.5px solid var(--t-border-light); border-radius: 999px; background: var(--t-card); color: var(--t-text); cursor: pointer; font-size: 13px; box-shadow: var(--paper-shadow-sm); transition: all .15s; }
+  .theme-btn:hover { border-color: var(--t-accent); box-shadow: var(--paper-shadow); }
+  .theme-btn.active { background: var(--t-primary); color: var(--t-text-on-accent); border-color: var(--t-accent); }
+  .nav-item { padding: 10px 14px; border-radius: 10px; color: var(--t-text); cursor: pointer; margin-bottom: 6px; font-size: 14px; display: flex; align-items: center; gap: 10px; }
+  .nav-item:hover { background: var(--t-secondary); }
+  .nav-item.active { background: var(--t-primary); color: var(--t-text-on-accent); box-shadow: var(--paper-shadow-sm); }
+  .btn-demo { padding: 8px 18px; border-radius: 8px; border: 1.5px solid var(--t-accent); background: var(--t-accent); color: var(--t-text-on-accent); font-size: 13px; cursor: pointer; box-shadow: var(--paper-shadow-sm); margin-right: 8px; }
+  .btn-demo.ghost { background: var(--t-card); color: var(--t-text); border-color: var(--t-border-light); }
+  .tape-showcase { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 20px; background: var(--t-card); border: 1.5px solid var(--t-border-light); border-radius: 12px; box-shadow: var(--paper-shadow); }
+  .stat-number { font-size: 32px; font-weight: 800; color: var(--t-accent-dark); line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--t-text-light); margin-top: 4px; letter-spacing: .08em; text-transform: uppercase; }
+  .preview-header { text-align: center; margin-bottom: 20px; color: var(--t-text); }
+  .preview-header h1 { margin: 0 0 6px; font-size: 22px; color: var(--t-accent-dark); }
+  .preview-header p { margin: 0; font-size: 13px; color: var(--t-text-light); }
+</style>
+</head>
+<body class="app-shell" style="min-height: 100vh;">
+
+<div class="preview-header">
+  <h1>Work_Review · Paper Journal 主题预览</h1>
+  <p>点击下方切换 4 套主题 — 默认 / Pink / Mint / Mocha</p>
+</div>
+
+<div class="theme-picker">
+  <button class="theme-btn active" data-set="">🌻 Golden Warm</button>
+  <button class="theme-btn" data-set="pink">🌸 Dusty Rose</button>
+  <button class="theme-btn" data-set="mint">🍵 Matcha</button>
+  <button class="theme-btn" data-set="mocha">☕ Mocha</button>
+</div>
+
+<div class="preview-grid">
+  <aside class="preview-sidebar">
+    <div style="text-align:center; margin-bottom:16px;">
+      <span class="tape tape-plaid-gold" style="display:inline-block;">Work Review</span>
+    </div>
+    <div class="nav-item active">📊 概览</div>
+    <div class="nav-item">⏱️ 时间线</div>
+    <div class="nav-item">📄 日报</div>
+    <div class="nav-item">💬 提问</div>
+    <div class="nav-item">⚙️ 设置</div>
+    <div class="nav-item">ℹ️ 关于</div>
+  </aside>
+
+  <main class="preview-main">
+
+    <section class="preview-section">
+      <h3>色板 / Color Swatches</h3>
+      <div class="swatch-row">
+        <div class="swatch" style="background:var(--t-bg)" title="bg"></div>
+        <div class="swatch" style="background:var(--t-card)" title="card"></div>
+        <div class="swatch" style="background:var(--t-primary)" title="primary"></div>
+        <div class="swatch" style="background:var(--t-secondary)" title="secondary"></div>
+        <div class="swatch" style="background:var(--t-accent)" title="accent"></div>
+        <div class="swatch" style="background:var(--t-accent-dark)" title="accent-dark"></div>
+        <div class="swatch" style="background:var(--t-text)" title="text"></div>
+      </div>
+    </section>
+
+    <section class="preview-section">
+      <h3>胶带装饰 / Tape Patterns</h3>
+      <div class="tape-showcase">
+        <span class="tape tape-plaid-gold">TODAY</span>
+        <span class="tape tape-dot-gold">FOCUS</span>
+        <span class="tape tape-stripe-gold">APP</span>
+        <span class="tape tape-solid-gold">2h 34m</span>
+        <span class="tape tape-pale">摸鱼</span>
+        <span class="tape tape-solid-brown">生产</span>
+      </div>
+    </section>
+
+    <section class="preview-section">
+      <h3>统计卡片 / Stats Cards</h3>
+      <div class="card-row">
+        <div class="demo-card">
+          <div class="paperclip" style="top:-8px; right:18px;"></div>
+          <h4>今日总时长</h4>
+          <div class="stat-number">7h 42m</div>
+          <div class="stat-label">比昨天 +12%</div>
+        </div>
+        <div class="demo-card">
+          <span class="star star-gold star-md" style="top:-10px; right:14px;"></span>
+          <h4>最常用应用</h4>
+          <div class="stat-number">VS Code</div>
+          <div class="stat-label">3h 18m · 42%</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-section">
+      <h3>按钮 / Buttons</h3>
+      <div class="tape-showcase" style="justify-content:flex-start;">
+        <button class="btn-demo">保存日报</button>
+        <button class="btn-demo ghost">取消</button>
+        <button class="btn-demo ghost" style="border-style:dashed;">导出 CSV</button>
+      </div>
+    </section>
+
+    <section class="preview-section">
+      <h3>段落卡 / Paragraph Note</h3>
+      <div class="demo-card">
+        <span class="tape tape-solid-gold" style="position:absolute; top:-14px; left:20px;">📝 今日摘要</span>
+        <p style="margin-top:8px;">今天在 <span class="wavy-underline">VS Code</span> 里写了 3 个小时代码，浏览器占用 1h 50m。下午有 42 分钟切到 <span class="wavy-underline">Slack</span>，建议明天把深度工作时段集中。</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  document.querySelectorAll('.theme-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const theme = btn.dataset.set;
+      if (theme) document.documentElement.setAttribute('data-theme', theme);
+      else document.documentElement.removeAttribute('data-theme');
+    });
+  });
+</script>
+
+</body>
+</html>

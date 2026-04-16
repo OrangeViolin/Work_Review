@@ -4,6 +4,7 @@
   import { emitTo } from '@tauri-apps/api/event';
   import { createEventDispatcher } from 'svelte';
   import { getLocaleShortLabel, locale, setLocale, t } from '$lib/i18n/index.js';
+  import ThemeSwitcher from './ThemeSwitcher.svelte';
 
   export let isRecording = true;
   export let isPaused = false;
@@ -101,6 +102,11 @@
 
 <div class="sidebar-editorial-shell h-full flex flex-col overflow-hidden">
   <div class="sidebar-top">
+    <!-- 斜贴胶带装饰（手帐风） -->
+    <div class="sidebar-tape-deco" aria-hidden="true">
+      <span class="tape tape-plaid-gold">WORK · REVIEW</span>
+    </div>
+
     <!-- Logo 区域 -->
     <div class="sidebar-brand sidebar-brand-panel">
       <div class="sidebar-brand-row flex items-center gap-3 min-w-0">
@@ -208,6 +214,9 @@
 
     <!-- 底部工具栏 -->
     <div class="sidebar-bottom sidebar-toolbelt">
+      <div class="sidebar-paper-theme">
+        <ThemeSwitcher />
+      </div>
       <div class="sidebar-footer w-full justify-between gap-y-2">
 
         <div class="relative" bind:this={localeMenuContainer}>
