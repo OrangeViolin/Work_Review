@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="src-tauri/icons/icon.png" width="100" alt="Work Review">
+  <img src="docs/paper-journal/cover.png" width="520" alt="Work Review · Paper Journal Edition">
 </p>
 
-<h1 align="center">Work Review</h1>
+<h1 align="center">Work Review · Paper Journal Edition</h1>
 
 <p align="center">
-  <strong>面向个人使用的本地工作轨迹记录器。</strong>
+  <strong>一款开源纯本地桌面赛博监工 —— 我改了一个更漂亮的外壳。</strong>
 </p>
 
 <p align="center">
@@ -13,205 +13,181 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/wm94i/Work_Review/releases/latest">
-    <img src="https://img.shields.io/github/v/release/wm94i/Work_Review?style=flat-square&color=blue" alt="Release">
-  </a>
-  <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux%20(X11%20%7C%20Wayland)-blue?style=flat-square" alt="Platform">
-  <img src="https://img.shields.io/github/license/wm94i/Work_Review?style=flat-square" alt="License">
-  <img src="https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-orange?style=flat-square" alt="Stack">
+  <img src="https://img.shields.io/badge/fork%20of-wm94i%2FWork__Review-blue?style=flat-square" alt="Fork">
+  <img src="https://img.shields.io/badge/theme-Paper%20Journal-E8B84B?style=flat-square" alt="Theme">
+  <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-blue?style=flat-square" alt="Platform">
+  <img src="https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Svelte-orange?style=flat-square" alt="Stack">
 </p>
 
 ---
 
-Work Review 会在后台持续记录你当天使用过的应用、访问过的网站、关键窗口和屏幕内容，再把这些离散片段整理成一条**可回看、可追问、可复盘**的工作轨迹。
+## 这是一个「换了脸」的 Work Review
 
-- 不需要手动打卡，也不用事后回忆今天干了什么
-- 概览、时间线、日报、工作助手共用同一份底层记录
-- 既能看统计，也能直接追到具体页面、窗口标题和上下文截图
-- 支持简体中文 / English / 繁體中文三种界面语言，日报会按当前语言分别生成与切换
-- 支持轻量模式、按小时活跃度视图、日报 Markdown 导出和多屏截图策略切换
-- 现在还提供 `桌面化身 Beta`，用更轻量的桌宠状态反馈陪你工作
+原作者 [@wm94i](https://github.com/wm94i) 把 Work Review 做得足够扎实 —— 纯本地运行，默默记录你每天用过的应用、逛过的网页、每个窗口泡了多久，再把这些片段整理成可回看、可追问、可复盘的工作轨迹。
 
-> 全部数据本地存储，不上传任何服务器。AI 功能可选，关掉也完全可用。
+唯一的问题是：原版是 slate 冷灰蓝 + indigo 深蓝，专业但有点「你又被记录了」的压迫感。
 
----
+所以我 fork 了一份，只做一件事：**换皮不换骨。**
 
-## 这是什么
+- 冷色全砍，换焦糖布丁暖色
+- 加胶带、硬阴影、纸质底纹
+- 4 套主题（焦糖 / 粉雾 / 抹茶 / 咖啡）一键切换
+- 骨架一个字没改，原作者的所有功能原样保留
 
-它不是传统意义上的考勤工具，也不是只会堆数字的时间统计器。
-
-Work Review 更像一套面向个人的工作留痕系统：
-
-- 自动沉淀工作轨迹：应用、网站、截图、OCR、时段摘要都会被串起来
-- 快速回答工作问题：一句“今天做了什么”“这周主要在推进什么”就能直接得到结果
-- 为复盘而不是监控设计：重点是帮助你回忆、整理、复用，而不是制造额外负担
+> 致敬原作者。想要冷色专业款，直接用 [wm94i/Work_Review](https://github.com/wm94i/Work_Review) 即可。
 
 ---
 
-## 核心能力
+## 界面一览
+
+### 一屏看完今天
+
+<img src="docs/paper-journal/1.png" alt="概览页" />
+
+概览页就是首屏。今天总活跃多久、办公多久、浏览器泡了多久、开了几个应用，数字大大一屏摆出来。支持今日 / 本周 / 指定日期切换。
+
+### 应用排行 + 24 小时活跃度
+
+<img src="docs/paper-journal/2.png" alt="应用排行 + 活跃度" />
+
+左边是应用使用排行，一眼看出今天 WeChat 吃了多少、VS Code 吃了多少、Finder 就划了一下。右边是 24 小时活跃柱状图。
+
+**左下角那一排焦糖 / 粉 / 薄荷 / 咖啡四个小圆点，就是 Paper Journal 版加的主题切换器。**点一下立刻换色，记住你上次选的。
+
+### 时间线逐段回放
+
+<img src="docs/paper-journal/3.png" alt="时间线" />
+
+像看视频进度条一样，今天的每个活动段按时间顺序列出来。点哪段就看哪段 —— 当时开的啥应用、窗口标题是啥、甚至有截图缩略图。
+
+### 自动生成日报
+
+<img src="docs/paper-journal/4.png" alt="日报" />
+
+默认基础模板：总时长、截图张数、使用应用数、时间分配百分比，全部自动填好。想 AI 加持就开 AI 增强模式。导出 Markdown 一键复制到飞书 / 公众号 / 周报文档。
+
+### 问它今天干了啥
+
+<img src="docs/paper-journal/5.png" alt="工作助手" />
+
+直接打字问："我这周主要做了什么？""把今天的工作按 session 总结一下" —— 基于你真实的活动记录回答，不瞎编。支持 Ollama 本地模型、OpenAI、DeepSeek、Kimi、Claude 等十几家。
+
+### 设置很细
+
+<img src="docs/paper-journal/6.png" alt="设置" />
+
+工作时间自定义、开机自启、启动后显示 / 静默驻留、隐藏 Dock 图标、轻量模式（关主界面只留后台+托盘） —— 桌面工具该有的控制都在。
+
+### 关于页
+
+<img src="docs/paper-journal/7.png" alt="关于页" />
+
+Work Review v1.0.39、一键打开数据目录（SQLite 数据库在那里，可以自己搬）、GitHub / 赞助 / 检查更新。技术栈 Tauri 2 + Svelte + Rust + SQLite。
+
+### 隐私可控到单应用
+
+<img src="docs/paper-journal/8.png" alt="隐私设置" />
+
+敏感应用可以设「完全忽略」—— 比如 1Password、Bitwarden、Keychain 默认就忽略。OCR 识别到的文字里如果包含 bank / login / password / 密码 / 银行 / 支付 这类词，这段文字不会保存。域名黑名单可以精确屏蔽整站。**所有数据仅存本地，不上传任何服务器。**
+
+### 桌面小宠物（Beta）
+
+<img src="docs/paper-journal/9.png" alt="桌宠 Beta" width="520" />
+
+开了这个功能，桌面上会趴一只小猫，根据你当前状态变表情 —— 待机、办公、开会、听歌、看视频、摸鱼。不打扰但有趣。桌宠大小、透明度、休息提醒间隔都能调。
+
+---
+
+## Paper Journal 做了什么
+
+| 层级 | 改造内容 |
+|------|---------|
+| 配色 token | 冷灰蓝 → 焦糖布丁（宣纸底 #F2EDE3 + 暖琥珀 #E8B84B + 墨绿点缀） |
+| 主题切换 | 新增 4 套主题：焦糖 / 粉雾 / 抹茶 / 咖啡，左下角一键切换并持久化 |
+| 视觉元素 | 每张卡片顶部加胶带，硬阴影替代柔性阴影，背景加纸质底纹 |
+| 排版细节 | 标题字重拉满、数字加粗做大、次级信息走苔灰 |
+| 功能改动 | 无 —— 骨架、数据结构、算法、后端逻辑一字不改 |
+
+换句话说：**原作者的所有功能原样保留，只是整个 app 从"专业工具"变成了"温暖手帐"。**
+
+---
+
+## 核心能力（继承原版）
 
 ### 自动记录
 
-| 记录维度 | 说明 |
-|---------|------|
-| 应用追踪 | 自动识别前台应用，记录使用时长、窗口标题和分类 |
-| 网站追踪 | 识别浏览器 URL，按浏览器 / 站点 / 页面聚合浏览记录 |
-| 屏幕留痕 | 定时截图并提取 OCR 文本，支持按活动窗口所在屏幕或整桌面拼接截图 |
-| 空闲检测 | 键鼠 + 屏幕双重判断，尽量避免挂机时间被误记为工作 |
-| 历史回看 | 通过时间线回放当日轨迹，定位具体时段与上下文 |
+| 维度 | 说明 |
+|------|------|
+| 应用追踪 | 自动识别前台应用，记录使用时长、窗口标题、分类 |
+| 网站追踪 | 识别浏览器 URL，按浏览器 / 站点 / 页面聚合 |
+| 屏幕留痕 | 定时截图 + OCR 文本提取，支持多屏策略切换 |
+| 空闲检测 | 键鼠 + 屏幕双重判断，挂机时间不算工作 |
+| 历史回看 | 时间线回放当日轨迹，定位具体时段与上下文 |
 
 ### 智能分析
 
 | 能力 | 说明 |
-|-----|------|
-| 工作助手 | 基于你的真实记录做问答，适合回答“今天做了什么”“最近在推进什么” |
-| 时间范围识别 | 自动理解“昨天”“本周”“最近 3 天”等自然语言时间范围 |
-| Session 聚合 | 把碎片活动整理为连续工作段，更容易看出完整工作节奏 |
-| 待办提取 | 从访问页面、窗口标题和上下文里提炼可能的后续事项 |
-| 日报生成 | 生成结构化日报，支持历史回看、按小时活跃度摘要、AI 附加提示词、Markdown 导出，以及按当前语言切换日报版本 |
-| 双模式回答 | 可选基础模板或 AI 增强，兼顾零配置和表达质量 |
-| 桌面化身 Beta（持续完善中） | 用独立桌宠窗口反馈待机 / 办公 / 阅读 / 会议 / 音乐 / 视频 / 生成中等状态，当前仍在持续补齐交互与预设细节 |
+|------|------|
+| 工作助手 | 基于真实记录做问答 |
+| 时间范围识别 | 理解"昨天""本周""最近 3 天" |
+| Session 聚合 | 碎片活动整理为连续工作段 |
+| 待办提取 | 从访问页面 / 窗口标题 / 上下文提炼后续事项 |
+| 日报生成 | 结构化日报 + 按小时活跃度 + AI 附加提示词 + Markdown 导出 |
+| 桌面化身 Beta | 独立桌宠反馈 8 种状态 |
 
 ### 隐私控制
 
 - 按应用设置 `正常 / 脱敏 / 忽略`
-- 敏感关键词自动过滤
+- 敏感关键词自动过滤（bank / login / password / 密码 / 银行 / 支付）
 - 域名黑名单
-- 锁屏自动暂停
-- 手动暂停 / 恢复
+- 锁屏自动暂停 / 手动暂停
 
-### 使用控制
+### 支持的 AI 提供商
 
-- 支持轻量模式：关闭主界面后可释放主 Webview，仅保留后台记录和托盘
-- 支持在时间线内直接修改应用默认分类，并回填该应用的历史记录
-- 支持迁移本地数据目录，并在迁移后清理旧目录中的应用托管数据
+Ollama（本地）/ OpenAI 兼容 / DeepSeek / 通义千问 / 智谱 / Kimi / 豆包 / MiniMax / SiliconFlow / Gemini / Claude
 
----
-
-## 界面预览
-
-先看界面，再看能力，会更容易建立对产品的整体认知。
-
-### 今日概览
-
-<img src="docs/Introduction_zh/概览.png" alt="Work Review 今日概览" />
-
-概览页会把当天的总时长、办公时长、浏览器使用、网站访问、按小时活跃度和应用分布放在同一屏里，适合先快速判断今天的工作重心。
-
-### 工作助手
-
-<img src="docs/Introduction_zh/助手.png" alt="Work Review 工作助手" />
-
-助手页直接基于你的本地记录回答问题，适合拿来做当天回顾、阶段总结和待办梳理。
-
-### 桌面化身 Beta
-
-<img src="docs/桌宠.png" alt="Work Review 桌面化身 Beta" width="220" />
-
-桌面化身会以独立桌宠的形式悬浮在桌面上，用轻量状态和短气泡反馈当前节奏。它更适合做陪伴式感知，而不是信息面板。
-
-- 支持待机、办公、阅读、开会、听歌、视频、生成中、摸鱼等状态
-- 支持桌宠大小与猫体透明度调节
-- 当前仍处于 `Beta` 阶段，会继续优化切换速度、交互联动、表情和视觉细节
-
----
-
-## 页面结构
-
-| 页面 | 做什么 |
-|------|-------|
-| **概览** | 聚合今天的总时长、办公时长、浏览器时长、网站访问、按小时活跃度和应用分布 |
-| **时间线** | 逐时段回看窗口、截图、OCR 文本和页面访问轨迹，并可修正应用分类 |
-| **助手** | 用自然语言直接提问，让记录变成可消费的信息 |
-| **日报** | 查看、生成和回看任意日期的日报内容，支持按当前界面语言切换日报版本，并支持附加提示词和 Markdown 导出 |
-| **设置** | 管理记录策略、模型、隐私规则、桌面化身、轻量模式、存储位置和更新行为 |
-
----
-
-## AI 模型
-
-Work Review 的核心始终是**本地记录**，AI 的作用是把这些记录变得更容易阅读、搜索和复盘。
-
-| 模式 | 说明 |
-|------|------|
-| **基础模板** | 零配置即可使用，直接输出稳定的结构化结果 |
-| **AI 增强** | 调用你自己的模型服务，让总结、问答和复盘更自然 |
-
-支持的提供商：Ollama (本地) / OpenAI 兼容 / DeepSeek / 通义千问 / 智谱 / Kimi / 豆包 / MiniMax / SiliconFlow / Gemini / Claude
-
-> 不启用 AI 时，记录、概览、时间线、工作助手（基础模式）和基础模板日报全部正常可用。
-
-> 日报附加提示词仅在 `AI 增强` 模式下生效。
-
-> `Ollama` 提供商支持直接刷新本机模型列表；如果模型未出现在下拉列表中，仍可手动输入模型名称。
+> 不启用 AI 时，记录、概览、时间线、工作助手（基础模式）、基础模板日报全部正常可用。
 
 ---
 
 ## 安装
 
-从 [Releases](https://github.com/wm94i/Work_Review/releases/latest) 下载最新版。
+### 从源码编译（推荐，拿到最新 Paper Journal 主题）
 
-| 平台 | 安装包 |
-|------|--------|
-| macOS Apple Silicon | `.dmg` |
-| macOS Intel | `.dmg` |
-| Windows | `.exe` |
-| Linux (X11 / 主流 Wayland) | `.deb` / `.AppImage` |
+```bash
+git clone https://github.com/OrangeViolin/Work_Review
+cd Work_Review
+npm install
+npm run tauri build
+```
+
+首次编译 Rust 要 15–30 分钟，喝杯咖啡的事。产物 `.dmg` 在 `src-tauri/target/release/bundle/dmg/` 下，双击安装。
+
+**首次启动会弹两个权限：**
+- 屏幕录制（读窗口标题 / 浏览器标签）
+- 辅助功能（检测键鼠活动 → 判断是否空闲）
+
+授权完**完全退出再重开**。macOS 授权刷新的老坑，必须重启进程。
+
+### 想要冷色专业款？
+
+直接用 [wm94i/Work_Review](https://github.com/wm94i/Work_Review) 的 Release 即可。
 
 <details>
 <summary>Linux 依赖</summary>
 
-基础依赖：
-
 ```bash
+# 基础
 sudo apt install xprintidle tesseract-ocr
-```
 
-X11 额外依赖：
+# X11
+sudo apt install xdotool x11-utils scrot
 
-```bash
-sudo apt install xdotool x11-utils
-```
-
-X11 截图工具（至少安装一个）：
-
-```bash
-sudo apt install scrot        # 推荐
-# 或替代方案：
-sudo apt install maim          # 轻量替代
-sudo apt install imagemagick   # 提供 import 命令
-```
-
-Wayland 常见 provider / 工具：
-
-```bash
-# GNOME
-gdbus                                # 通常随系统提供
-
-# KDE Plasma
-kdotool
-
-# Sway
-swaymsg
-
-# Hyprland
-hyprctl
-
-# Wayland 截图工具（至少安装一个）
+# Wayland 截图（至少装一个）
 grim / gnome-screenshot / spectacle
 ```
 
-> **说明：** `loginctl`、`dbus-send`、`pgrep` 在多数发行版中已预装。
-> Linux 当前支持 `X11` 以及主流 `Wayland` provider 链（GNOME / KDE Plasma / Sway / Hyprland）。
-
-**Wayland 注意事项：**
-
-- 支持 `sudo` 运行（会自动恢复 Wayland/DBus 环境变量）。推荐优先以普通用户运行；如因数据目录权限等原因需使用 `sudo`，截图和窗口追踪仍可正常工作。
-- 如遇 `--no-sandbox` 提示，使用 `Work_Review --no-sandbox` 或 `sudo Work_Review --no-sandbox`。
-> Linux 下浏览器 URL 已恢复为**最佳努力链路**：
-> Firefox / Zen / LibreWolf / Waterfox 优先走 sessionstore；
-> Chromium 系仍主要依赖窗口标题提取与最近记录兜底，不等同于 macOS 的强能力采集。
-
+Linux 当前支持 X11 以及主流 Wayland provider 链（GNOME / KDE Plasma / Sway / Hyprland）。
 </details>
 
 <details>
@@ -221,9 +197,7 @@ grim / gnome-screenshot / spectacle
 sudo xattr -rd com.apple.quarantine "/Applications/Work Review.app"
 ```
 
-然后到 `系统设置 > 隐私与安全性 > 屏幕录制` 为 Work Review 开启权限。
-
-如果你要使用 `桌面化身 Beta`，还需要同时为 Work Review 开启 `辅助功能` 权限，以便读取前台窗口状态并及时切换桌宠表情。
+然后到 `系统设置 > 隐私与安全性 > 屏幕录制` 为 Work Review 开启权限。桌宠还需要额外开启 `辅助功能` 权限。
 </details>
 
 ---
@@ -235,8 +209,8 @@ sudo xattr -rd com.apple.quarantine "/Applications/Work Review.app"
 | 桌面框架 | Tauri 2 |
 | 后端 | Rust |
 | 前端 | Svelte 4 + Vite |
-| 样式 | Tailwind CSS |
-| 存储 | SQLite |
+| 样式 | Tailwind CSS（Paper Journal override 层） |
+| 存储 | SQLite（纯本地） |
 
 ---
 
@@ -254,31 +228,19 @@ npm run tauri:build  # 构建
 src/                  Svelte 前端
 src/routes/           页面（概览 / 时间线 / 问答 / 日报 / 设置）
 src/lib/              组件、store、工具函数
+src/lib/themes/       Paper Journal 主题配置 + 4 套主题切换
 src-tauri/src/        Rust 后端（监控、数据库、分析、隐私、更新）
 ```
 
 ---
 
-## 相关文档
-
-- [CHANGELOG.md](CHANGELOG.md)
-- [docs/WINDOWS_OCR.md](docs/WINDOWS_OCR.md)
-
-## 微信群
-
-欢迎来吐槽使用体验。
-
-<p align="center">
-  <img src="docs/group/vx.png" alt="Work Review 微信群二维码" width="280" />
-</p>
-
-> 二维码有效期较短，如果失效了，重新打开仓库最新版本的 README 查看即可。
-
 ## 致谢
 
-感谢 [linux.do](https://linux.do/) 社区的交流与讨论支持。
+- 原作者 [@wm94i](https://github.com/wm94i) —— 把工具做得足够扎实，Paper Journal 版只是换了张脸
+- 桌面化身中的 BongoCat 交互资源与部分视觉素材改编自 [ayangweb/BongoCat](https://github.com/ayangweb/BongoCat)
+- 感谢 [linux.do](https://linux.do/) 社区的交流与讨论
 
-- 桌面化身中的 BongoCat 交互资源与部分视觉素材改编自 [ayangweb/BongoCat](https://github.com/ayangweb/BongoCat)，上游项目采用 MIT License。相关归属与许可说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+相关归属与许可说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ## License
 
@@ -286,21 +248,11 @@ MIT
 
 ---
 
-## 历史星标
+## Star History
 
-<a href="https://www.star-history.com/#wm94i/Work_Review&Date">
-  <picture>
-    <source
-      media="(prefers-color-scheme: dark)"
-      srcset="https://api.star-history.com/svg?repos=wm94i/Work_Review&type=Date&theme=dark"
-    />
-    <source
-      media="(prefers-color-scheme: light)"
-      srcset="https://api.star-history.com/svg?repos=wm94i/Work_Review&type=Date"
-    />
-    <img
-      alt="Star History Chart"
-      src="https://api.star-history.com/svg?repos=wm94i/Work_Review&type=Date"
-    />
-  </picture>
+<a href="https://www.star-history.com/#OrangeViolin/Work_Review&Date">
+  <img
+    alt="Star History Chart"
+    src="https://api.star-history.com/svg?repos=OrangeViolin/Work_Review&type=Date"
+  />
 </a>
